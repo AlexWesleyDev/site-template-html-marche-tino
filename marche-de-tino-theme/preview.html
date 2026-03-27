@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Marché de Tino — Prévisualisation du thème WordPress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Work Sans', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            primary: { DEFAULT: 'hsl(25, 88%, 50%)', foreground: 'hsl(40, 30%, 98%)', glow: 'hsl(30, 85%, 62%)' },
+            secondary: { DEFAULT: 'hsl(145, 52%, 32%)', foreground: 'hsl(145, 10%, 98%)' },
+            accent: { DEFAULT: 'hsl(25, 15%, 10%)', foreground: 'hsl(40, 30%, 95%)' },
+            muted: { DEFAULT: 'hsl(35, 18%, 93%)', foreground: 'hsl(25, 10%, 42%)' },
+            warning: { DEFAULT: 'hsl(38, 92%, 50%)', foreground: 'hsl(38, 10%, 15%)' },
+            destructive: { DEFAULT: 'hsl(0, 72%, 51%)' },
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="font-body bg-[var(--background)] text-[var(--foreground)]">
+
+<!-- ===== Barre info ===== -->
+<div class="hidden md:block bg-accent text-accent-foreground">
+  <div class="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between text-xs font-body">
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3 h-3 text-primary"></i> 13, rue Christophe-Colomb, Trélazé</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3 h-3 text-primary"></i> 02 41 XX XX XX</span>
+    </div>
+    <div class="flex items-center gap-3"><span class="text-accent-foreground/60">Lun-Sam : 9h-19h</span></div>
+  </div>
+</div>
+
+<!-- ===== Navbar ===== -->
+<nav id="main-navbar" class="navbar sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)] transition-shadow duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16 md:h-[4.5rem]">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+          <span class="text-primary-foreground font-heading text-lg font-bold">T</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading text-lg font-semibold leading-tight text-[var(--foreground)]">Marché de Tino</span>
+          <span class="text-[10px] font-body text-muted-foreground leading-tight hidden sm:block">Épicerie Exotique</span>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="#hero" class="px-3 py-2 text-sm font-body font-medium rounded-md text-primary bg-primary/[0.08]">Accueil</a>
+        <a href="#produits" class="px-3 py-2 text-sm font-body font-medium rounded-md text-muted-foreground hover:text-[var(--foreground)] hover:bg-muted">Produits</a>
+        <a href="#apropos" class="px-3 py-2 text-sm font-body font-medium rounded-md text-muted-foreground hover:text-[var(--foreground)] hover:bg-muted">À propos</a>
+        <a href="#galerie" class="px-3 py-2 text-sm font-body font-medium rounded-md text-muted-foreground hover:text-[var(--foreground)] hover:bg-muted">Galerie</a>
+        <a href="#actualites" class="px-3 py-2 text-sm font-body font-medium rounded-md text-muted-foreground hover:text-[var(--foreground)] hover:bg-muted">Actualités</a>
+        <a href="#recettes" class="px-3 py-2 text-sm font-body font-medium rounded-md text-muted-foreground hover:text-[var(--foreground)] hover:bg-muted">Recettes</a>
+        <a href="#contact" class="px-3 py-2 text-sm font-body font-medium rounded-md text-muted-foreground hover:text-[var(--foreground)] hover:bg-muted">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden md:inline-flex"><span class="btn btn-primary btn-sm"><i data-lucide="phone" class="w-3.5 h-3.5"></i> Nous contacter</span></a>
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-md hover:bg-muted transition-colors" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu-overlay" class="mobile-menu-overlay"></div>
+<aside id="mobile-menu" class="mobile-menu">
+  <div class="flex items-center justify-between mb-6">
+    <span class="font-heading text-lg font-semibold">Menu</span>
+    <button id="mobile-menu-close" class="p-2 rounded-md hover:bg-muted" aria-label="Fermer"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <div class="flex flex-col gap-1">
+    <a href="#hero" class="px-4 py-3 text-sm font-body font-medium rounded-lg text-primary bg-primary/[0.08]">Accueil</a>
+    <a href="#produits" class="px-4 py-3 text-sm font-body font-medium rounded-lg text-muted-foreground hover:bg-muted">Produits</a>
+    <a href="#apropos" class="px-4 py-3 text-sm font-body font-medium rounded-lg text-muted-foreground hover:bg-muted">À propos</a>
+    <a href="#galerie" class="px-4 py-3 text-sm font-body font-medium rounded-lg text-muted-foreground hover:bg-muted">Galerie</a>
+    <a href="#actualites" class="px-4 py-3 text-sm font-body font-medium rounded-lg text-muted-foreground hover:bg-muted">Actualités</a>
+    <a href="#recettes" class="px-4 py-3 text-sm font-body font-medium rounded-lg text-muted-foreground hover:bg-muted">Recettes</a>
+    <a href="#contact" class="px-4 py-3 text-sm font-body font-medium rounded-lg text-muted-foreground hover:bg-muted">Contact</a>
+    <div class="mt-4 pt-4 border-t border-[var(--border)]">
+      <a href="#contact" class="btn btn-primary btn-full"><i data-lucide="phone" class="w-4 h-4"></i> Nous contacter</a>
+    </div>
+  </div>
+</aside>
+
+<main id="main-content">
+
+<!-- ============================================ HERO ============================================ -->
+<section id="hero" class="relative min-h-[85vh] md:min-h-[90vh] flex items-center overflow-hidden">
+  <div class="absolute inset-0">
+    <!-- À REMPLACER : votre photo de boutique -->
+    <img src="https://placehold.co/1600x900/f5e6d3/c2854a?text=Photo+Boutique&font=playfair-display" alt="Le Marché de Tino" class="w-full h-full object-cover" />
+    <div class="absolute inset-0" style="background: linear-gradient(135deg, hsla(25,20%,10%,0.85), hsla(25,15%,8%,0.7));"></div>
+    <div class="absolute inset-0 bg-accent/50"></div>
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28 w-full">
+    <div class="max-w-2xl reveal">
+      <span class="badge badge-outline mb-6 bg-primary/20 text-accent-foreground border-accent-foreground/20">
+        <i data-lucide="map-pin" class="w-3 h-3 mr-1"></i> Quartier Quantinière, Trélazé
+      </span>
+      <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-accent-foreground">
+        Bienvenue au <span class="text-primary">Marché de Tino</span>
+      </h1>
+      <p class="mt-5 text-base md:text-lg font-body text-accent-foreground/80 leading-relaxed max-w-xl">
+        Votre épicerie exotique à Trélazé. Découvrez une grande variété de produits africains, antillais et maghrébins, ainsi que des produits locaux d'Anjou.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#produits" class="btn btn-primary btn-lg">Découvrir nos produits <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <a href="#contact" class="btn btn-hero btn-lg"><i data-lucide="phone" class="w-4 h-4"></i> Nous contacter</a>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-4 text-accent-foreground/70">
+        <span class="flex items-center gap-2 text-sm font-body"><i data-lucide="clock" class="w-4 h-4 text-primary"></i> Lun-Sam : 9h-19h</span>
+        <span class="flex items-center gap-2 text-sm font-body"><i data-lucide="map-pin" class="w-4 h-4 text-primary"></i> 13, rue Christophe-Colomb</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ CATÉGORIES ============================================ -->
+<section class="py-16 md:py-24 bg-[var(--background)]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header center reveal">
+      <h2>Un monde de saveurs à votre porte</h2>
+      <p>Le Marché de Tino vous propose le meilleur de l'Afrique, des Antilles et du Maghreb, avec une touche locale.</p>
+      <div class="accent-bar"></div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="card reveal" data-delay="1"><div class="p-6"><div class="w-12 h-12 rounded-xl bg-primary/[0.08] flex items-center justify-center mb-4"><i data-lucide="globe" class="w-6 h-6 text-primary"></i></div><h3 class="font-heading text-lg font-semibold text-[var(--foreground)]">Produits Africains</h3><p class="mt-2 text-sm font-body text-muted-foreground leading-relaxed">Manioc, banane plantain, épices, sauces et bien plus encore.</p></div></article>
+      <article class="card reveal" data-delay="2"><div class="p-6"><div class="w-12 h-12 rounded-xl bg-secondary/[0.08] flex items-center justify-center mb-4"><i data-lucide="leaf" class="w-6 h-6 text-secondary"></i></div><h3 class="font-heading text-lg font-semibold text-[var(--foreground)]">Produits Antillais</h3><p class="mt-2 text-sm font-body text-muted-foreground leading-relaxed">Fruits tropicaux, piments, épices créoles et spécialités.</p></div></article>
+      <article class="card reveal" data-delay="3"><div class="p-6"><div class="w-12 h-12 rounded-xl bg-warning/[0.08] flex items-center justify-center mb-4"><i data-lucide="star" class="w-6 h-6 text-warning"></i></div><h3 class="font-heading text-lg font-semibold text-[var(--foreground)]">Produits Maghrébins</h3><p class="mt-2 text-sm font-body text-muted-foreground leading-relaxed">Couscous, dattes, olives, épices et pâtisseries orientales.</p></div></article>
+      <article class="card reveal" data-delay="4"><div class="p-6"><div class="w-12 h-12 rounded-xl bg-secondary/[0.08] flex items-center justify-center mb-4"><i data-lucide="heart" class="w-6 h-6 text-secondary"></i></div><h3 class="font-heading text-lg font-semibold text-[var(--foreground)]">Produits Locaux</h3><p class="mt-2 text-sm font-body text-muted-foreground leading-relaxed">Miel d'Anjou, savons artisanaux, biscuits régionaux.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ PRODUITS PHARES ============================================ -->
+<section id="produits" class="py-16 md:py-24 bg-muted/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 md:mb-14 gap-4 reveal">
+      <div>
+        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[var(--foreground)] leading-tight">Nos produits phares</h2>
+        <p class="mt-3 text-base md:text-lg font-body text-muted-foreground">Découvrez notre sélection de produits populaires</p>
+        <div class="mt-4 w-16 h-1 rounded-full bg-primary"></div>
+      </div>
+      <a href="#produits" class="btn btn-outline gap-2">Voir tous les produits <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Produit 1 -->
+      <article class="card group flex flex-col h-full reveal" data-delay="1">
+        <div class="relative img-zoom aspect-[4/3]">
+          <img src="https://placehold.co/400x300/f5e6d3/c2854a?text=Banane+Plantain&font=playfair-display" alt="Banane Plantain" class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span class="badge badge-cat-africain">Africain</span>
+            <span class="badge badge-secondary"><i data-lucide="sparkles" class="w-3 h-3 mr-1"></i> Nouveau</span>
+          </div>
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-heading text-base font-semibold text-[var(--foreground)] leading-snug">Banane Plantain</h3>
+          <p class="mt-1.5 text-sm font-body text-muted-foreground leading-relaxed line-clamp-2">Bananes plantain fraîches, idéales pour l'alloco et le foutou.</p>
+          <div class="mt-auto pt-3"><a href="#recettes" class="btn btn-ghost btn-sm"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Voir la recette</a></div>
+        </div>
+      </article>
+      <!-- Produit 2 -->
+      <article class="card group flex flex-col h-full reveal" data-delay="2">
+        <div class="relative img-zoom aspect-[4/3]">
+          <img src="https://placehold.co/400x300/f5e6d3/c2854a?text=Semoule+Couscous&font=playfair-display" alt="Semoule de Couscous" class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute top-3 left-3"><span class="badge badge-cat-maghrebin">Maghrébin</span></div>
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-heading text-base font-semibold text-[var(--foreground)] leading-snug">Semoule de Couscous</h3>
+          <p class="mt-1.5 text-sm font-body text-muted-foreground leading-relaxed line-clamp-2">Semoule fine pour un couscous traditionnel authentique.</p>
+          <div class="mt-auto pt-3"><a href="#recettes" class="btn btn-ghost btn-sm"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Voir la recette</a></div>
+        </div>
+      </article>
+      <!-- Produit 3 -->
+      <article class="card group flex flex-col h-full reveal" data-delay="3">
+        <div class="relative img-zoom aspect-[4/3]">
+          <img src="https://placehold.co/400x300/f5e6d3/c2854a?text=Miel+Anjou&font=playfair-display" alt="Miel Local d'Anjou" class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span class="badge badge-cat-local">Local</span>
+            <span class="badge badge-secondary"><i data-lucide="sparkles" class="w-3 h-3 mr-1"></i> Nouveau</span>
+          </div>
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-heading text-base font-semibold text-[var(--foreground)] leading-snug">Miel Local d'Anjou</h3>
+          <p class="mt-1.5 text-sm font-body text-muted-foreground leading-relaxed line-clamp-2">Miel artisanal produit localement en Anjou, saveur florale.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ CTA RÉSEAUX SOCIAUX ============================================ -->
+<section class="py-16 md:py-24 bg-[var(--background)]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal rounded-2xl bg-accent text-accent-foreground overflow-hidden relative">
+      <div class="relative p-8 md:p-14 lg:p-16">
+        <div class="max-w-2xl">
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight text-accent-foreground">Suivez-nous sur les réseaux sociaux</h2>
+          <p class="mt-4 text-base font-body text-accent-foreground/70 leading-relaxed">Restez connecté avec Le Marché de Tino. Retrouvez nos arrivages, promotions et recettes.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#" class="btn btn-hero btn-lg"><i data-lucide="instagram" class="w-5 h-5"></i> Instagram</a>
+            <a href="#" class="btn btn-hero btn-lg"><i data-lucide="facebook" class="w-5 h-5"></i> Facebook</a>
+            <a href="#" class="btn btn-hero btn-lg"><i data-lucide="phone" class="w-5 h-5"></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ MAP ============================================ -->
+<section id="contact" class="py-16 md:py-24 bg-muted/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header center reveal">
+      <h2>Venez nous rendre visite</h2>
+      <p>Nous sommes situés au cœur du quartier Quantinière à Trélazé.</p>
+      <div class="accent-bar"></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 reveal">
+      <div class="lg:col-span-2 space-y-5">
+        <div class="card"><div class="p-6 space-y-5">
+          <div class="flex items-start gap-3"><div class="w-10 h-10 rounded-lg bg-primary/[0.1] flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-5 h-5 text-primary"></i></div><div><h4 class="font-heading text-sm font-semibold text-[var(--foreground)]">Adresse</h4><p class="text-sm font-body text-muted-foreground mt-0.5">13, rue Christophe-Colomb<br>49800 Trélazé</p></div></div>
+          <div class="flex items-start gap-3"><div class="w-10 h-10 rounded-lg bg-primary/[0.1] flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-5 h-5 text-primary"></i></div><div><h4 class="font-heading text-sm font-semibold text-[var(--foreground)]">Téléphone</h4><p class="text-sm font-body text-muted-foreground mt-0.5">02 41 XX XX XX</p></div></div>
+          <div class="flex items-start gap-3"><div class="w-10 h-10 rounded-lg bg-secondary/[0.1] flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-5 h-5 text-secondary"></i></div><div><h4 class="font-heading text-sm font-semibold text-[var(--foreground)]">Horaires</h4><p class="text-sm font-body text-muted-foreground mt-0.5">Lundi - Samedi : 9h00 - 19h00<br>Dimanche : Fermé</p></div></div>
+        </div></div>
+        <a href="#contact" class="btn btn-primary btn-lg btn-full"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Planifier votre visite</a>
+      </div>
+      <div class="lg:col-span-3">
+        <div class="card overflow-hidden h-full">
+          <div class="w-full bg-muted flex items-center justify-center" style="min-height:350px;">
+            <p class="text-muted-foreground font-body text-sm p-8 text-center">
+              <i data-lucide="map" class="w-8 h-8 mx-auto mb-2 opacity-40"></i><br>
+              Carte Google Maps<br>
+              <span class="text-xs">(Intégrée en production via iframe)</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-accent text-accent-foreground">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="py-12 md:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <a href="#" class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center"><span class="text-primary-foreground font-heading text-lg font-bold">T</span></div>
+          <span class="font-heading text-xl font-semibold text-accent-foreground">Marché de Tino</span>
+        </a>
+        <p class="text-sm font-body text-accent-foreground/70 leading-relaxed mb-4">Votre épicerie exotique au cœur de Trélazé. Produits africains, antillais, maghrébins et locaux.</p>
+        <div class="flex items-center gap-3">
+          <a href="#" class="w-9 h-9 rounded-lg bg-accent-foreground/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors duration-200" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-accent-foreground/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors duration-200" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+      <nav><h4 class="font-heading text-sm font-semibold mb-4 text-accent-foreground">Navigation</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#hero" class="text-sm font-body text-accent-foreground/60 hover:text-primary transition-colors">Accueil</a></li>
+          <li><a href="#produits" class="text-sm font-body text-accent-foreground/60 hover:text-primary transition-colors">Nos Produits</a></li>
+          <li><a href="#apropos" class="text-sm font-body text-accent-foreground/60 hover:text-primary transition-colors">À propos</a></li>
+          <li><a href="#galerie" class="text-sm font-body text-accent-foreground/60 hover:text-primary transition-colors">Galerie</a></li>
+          <li><a href="#actualites" class="text-sm font-body text-accent-foreground/60 hover:text-primary transition-colors">Actualités</a></li>
+          <li><a href="#recettes" class="text-sm font-body text-accent-foreground/60 hover:text-primary transition-colors">Recettes</a></li>
+        </ul>
+      </nav>
+      <div><h4 class="font-heading text-sm font-semibold mb-4 text-accent-foreground">Contact</h4>
+        <address class="not-italic space-y-3">
+          <p class="flex items-start gap-2.5 text-sm font-body text-accent-foreground/70"><i data-lucide="map-pin" class="w-4 h-4 mt-0.5 text-primary shrink-0"></i><span>13, rue Christophe-Colomb<br>49800 Trélazé</span></p>
+          <p class="flex items-center gap-2.5 text-sm font-body text-accent-foreground/70"><i data-lucide="phone" class="w-4 h-4 text-primary shrink-0"></i><span>02 41 XX XX XX</span></p>
+          <p class="flex items-center gap-2.5 text-sm font-body text-accent-foreground/70"><i data-lucide="mail" class="w-4 h-4 text-primary shrink-0"></i><span>contact@marchedetino.fr</span></p>
+        </address>
+      </div>
+      <div><h4 class="font-heading text-sm font-semibold mb-4 text-accent-foreground">Horaires</h4>
+        <dl class="space-y-2">
+          <div class="flex items-center justify-between text-sm font-body"><dt class="text-accent-foreground/60">Lundi</dt><dd class="text-accent-foreground/80">9h00 - 19h00</dd></div>
+          <div class="flex items-center justify-between text-sm font-body"><dt class="text-accent-foreground/60">Mardi</dt><dd class="text-accent-foreground/80">9h00 - 19h00</dd></div>
+          <div class="flex items-center justify-between text-sm font-body"><dt class="text-accent-foreground/60">Mercredi</dt><dd class="text-accent-foreground/80">9h00 - 19h00</dd></div>
+          <div class="flex items-center justify-between text-sm font-body"><dt class="text-accent-foreground/60">Jeudi</dt><dd class="text-accent-foreground/80">9h00 - 19h00</dd></div>
+          <div class="flex items-center justify-between text-sm font-body"><dt class="text-accent-foreground/60">Vendredi</dt><dd class="text-accent-foreground/80">9h00 - 19h00</dd></div>
+          <div class="flex items-center justify-between text-sm font-body"><dt class="text-accent-foreground/60">Samedi</dt><dd class="text-accent-foreground/80">9h00 - 19h00</dd></div>
+          <div class="flex items-center justify-between text-sm font-body"><dt class="text-accent-foreground/60">Dimanche</dt><dd class="text-destructive">Fermé</dd></div>
+        </dl>
+      </div>
+    </div>
+    <hr class="border-accent-foreground/10">
+    <div class="py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs font-body text-accent-foreground/50">&copy; 2025 Le Marché de Tino. Tous droits réservés.</p>
+      <p class="text-xs font-body text-accent-foreground/40">Épicerie exotique — Quartier Quantinière, Trélazé</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,154 +1,85 @@
 <?php
 /**
  * Template Name: Contact
- * Page de contact avec formulaire, infos et carte.
- *
  * @package Marche_de_Tino
  */
-
 get_header();
 $store = mdt_store_info();
 ?>
 
-<section class="py-12 md:py-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+<section class="section">
+  <div class="container">
 
-    <div class="section-header center reveal">
+    <header class="section-header section-header--center reveal">
       <h2>Contactez-nous</h2>
       <p>N'hésitez pas à nous contacter pour toute question ou demande d'information.</p>
       <div class="accent-bar"></div>
-    </div>
+    </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">
+    <div class="contact-grid">
 
-      <!-- Informations de contact -->
-      <div class="lg:col-span-2 space-y-5">
+      <!-- Info -->
+      <div>
         <div class="card reveal">
-          <div class="p-6 space-y-6">
-
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-lg bg-primary/[0.1] flex items-center justify-center shrink-0">
-                <i data-lucide="map-pin" class="w-5 h-5 text-primary"></i>
-              </div>
-              <div>
-                <h4 class="font-heading text-sm font-semibold text-[var(--foreground)]">Adresse</h4>
-                <address class="text-sm font-body text-muted-foreground mt-0.5 not-italic">
-                  <?php echo esc_html( $store['address'] ); ?><br>
-                  <?php echo esc_html( $store['postal'] . ' ' . $store['city'] ); ?><br>
-                  <?php echo esc_html( $store['quartier'] ); ?>
-                </address>
-              </div>
+          <div class="contact-info-card">
+            <div class="contact-info-item">
+              <div class="contact-icon-box contact-icon-box--primary"><i data-lucide="map-pin"></i></div>
+              <div><p class="contact-info-label">Adresse</p><address class="contact-info-text"><?php echo esc_html($store['address']); ?><br><?php echo esc_html($store['postal'].' '.$store['city']); ?><br><?php echo esc_html($store['quartier']); ?></address></div>
             </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-lg bg-primary/[0.1] flex items-center justify-center shrink-0">
-                <i data-lucide="phone" class="w-5 h-5 text-primary"></i>
-              </div>
-              <div>
-                <h4 class="font-heading text-sm font-semibold text-[var(--foreground)]">Téléphone</h4>
-                <p class="text-sm font-body text-muted-foreground mt-0.5"><?php echo esc_html( $store['phone'] ); ?></p>
-              </div>
+            <div class="contact-info-item">
+              <div class="contact-icon-box contact-icon-box--primary"><i data-lucide="phone"></i></div>
+              <div><p class="contact-info-label">Téléphone</p><p class="contact-info-text"><?php echo esc_html($store['phone']); ?></p></div>
             </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-lg bg-primary/[0.1] flex items-center justify-center shrink-0">
-                <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
-              </div>
-              <div>
-                <h4 class="font-heading text-sm font-semibold text-[var(--foreground)]">Email</h4>
-                <p class="text-sm font-body text-muted-foreground mt-0.5"><?php echo esc_html( $store['email'] ); ?></p>
-              </div>
+            <div class="contact-info-item">
+              <div class="contact-icon-box contact-icon-box--primary"><i data-lucide="mail"></i></div>
+              <div><p class="contact-info-label">Email</p><p class="contact-info-text"><?php echo esc_html($store['email']); ?></p></div>
             </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-lg bg-secondary/[0.1] flex items-center justify-center shrink-0">
-                <i data-lucide="clock" class="w-5 h-5 text-secondary"></i>
-              </div>
+            <div class="contact-info-item">
+              <div class="contact-icon-box contact-icon-box--secondary"><i data-lucide="clock"></i></div>
               <div>
-                <h4 class="font-heading text-sm font-semibold text-[var(--foreground)]">Horaires</h4>
-                <dl class="mt-1 space-y-1">
-                  <?php foreach ( $store['hours'] as $h ) : ?>
-                    <div class="flex justify-between text-sm font-body gap-4">
-                      <dt class="text-muted-foreground"><?php echo esc_html( $h['day'] ); ?></dt>
-                      <dd class="<?php echo $h['hours'] === 'Fermé' ? 'text-destructive' : 'text-[var(--foreground)]'; ?>">
-                        <?php echo esc_html( $h['hours'] ); ?>
-                      </dd>
-                    </div>
+                <p class="contact-info-label">Horaires</p>
+                <dl style="margin-top:.25rem" class="contact-hours">
+                  <?php foreach ($store['hours'] as $h) : ?>
+                    <div class="footer__hours-row"><dt><?php echo esc_html($h['day']); ?></dt><dd <?php if($h['hours']==='Fermé') echo 'class="closed"'; ?>><?php echo esc_html($h['hours']); ?></dd></div>
                   <?php endforeach; ?>
                 </dl>
               </div>
             </div>
-
           </div>
         </div>
 
-        <!-- Boutons d'action rapide -->
-        <div class="flex gap-3 reveal">
-          <a href="tel:<?php echo esc_attr( str_replace( ' ', '', $store['phone'] ) ); ?>" class="flex-1">
-            <span class="btn btn-primary btn-full"><i data-lucide="phone" class="w-4 h-4"></i> Appeler</span>
+        <div class="contact-actions reveal" style="margin-top:1.25rem">
+          <a href="tel:<?php echo esc_attr(str_replace(' ','',$store['phone'])); ?>">
+            <span class="btn btn-primary btn-full"><i data-lucide="phone" style="width:1rem;height:1rem"></i> Appeler</span>
           </a>
-          <a href="<?php echo esc_url( $store['whatsapp_link'] ); ?>" target="_blank" rel="noopener noreferrer" class="flex-1">
-            <span class="btn btn-secondary btn-full"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</span>
+          <a href="<?php echo esc_url($store['whatsapp_link']); ?>" target="_blank" rel="noopener noreferrer">
+            <span class="btn btn-secondary btn-full"><i data-lucide="message-circle" style="width:1rem;height:1rem"></i> WhatsApp</span>
           </a>
         </div>
       </div>
 
-      <!-- Formulaire de contact -->
-      <div class="lg:col-span-3">
-        <div class="card reveal">
-          <div class="p-6 md:p-8">
-            <h3 class="font-heading text-lg font-semibold text-[var(--foreground)] mb-6">
-              Envoyez-nous un message
-            </h3>
-
-            <!--
-              FORMULAIRE
-              En production WordPress, remplacez par Contact Form 7 ou WPForms :
-              <?php // echo do_shortcode('[contact-form-7 id="XXX"]'); ?>
-            -->
-            <form id="contact-form" method="post" novalidate>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="form-group">
-                  <label for="contact-name" class="form-label">Nom *</label>
-                  <input type="text" id="contact-name" name="name" placeholder="Votre nom" class="form-input" required />
-                </div>
-                <div class="form-group">
-                  <label for="contact-email" class="form-label">Email *</label>
-                  <input type="email" id="contact-email" name="email" placeholder="votre@email.com" class="form-input" required />
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="contact-subject" class="form-label">Sujet</label>
-                <input type="text" id="contact-subject" name="subject" placeholder="Sujet de votre message" class="form-input" />
-              </div>
-              <div class="form-group">
-                <label for="contact-message" class="form-label">Message *</label>
-                <textarea id="contact-message" name="message" placeholder="Votre message..." class="form-textarea" required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary btn-lg">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                Envoyer le message
-              </button>
-            </form>
-
-          </div>
+      <!-- Formulaire -->
+      <div class="card reveal">
+        <div class="modal-inner">
+          <h3 class="font-heading text-lg fw-600" style="margin-bottom:1.5rem">Envoyez-nous un message</h3>
+          <!-- Remplacez par Contact Form 7 ou WPForms en production -->
+          <form id="contact-form" method="post" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label for="c-name" class="form-label">Nom *</label><input type="text" id="c-name" name="name" placeholder="Votre nom" class="form-input" required></div>
+              <div class="form-group"><label for="c-email" class="form-label">Email *</label><input type="email" id="c-email" name="email" placeholder="votre@email.com" class="form-input" required></div>
+            </div>
+            <div class="form-group"><label for="c-subject" class="form-label">Sujet</label><input type="text" id="c-subject" name="subject" placeholder="Sujet de votre message" class="form-input"></div>
+            <div class="form-group"><label for="c-message" class="form-label">Message *</label><textarea id="c-message" name="message" placeholder="Votre message..." class="form-textarea" required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-lg"><i data-lucide="send" style="width:1rem;height:1rem"></i> Envoyer le message</button>
+          </form>
         </div>
       </div>
 
     </div>
 
-    <!-- Carte Google Maps -->
-    <div class="mt-10 reveal">
-      <div class="card overflow-hidden">
-        <iframe
-          title="Le Marché de Tino - Localisation"
-          src="<?php echo esc_url( $store['map_embed'] ); ?>"
-          width="100%" height="450"
-          style="border:0;"
-          allowfullscreen loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
+    <!-- Carte -->
+    <div class="card reveal" style="margin-top:2.5rem;overflow:hidden">
+      <iframe title="Le Marché de Tino" src="<?php echo esc_url($store['map_embed']); ?>" style="width:100%;height:450px;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
 
   </div>
